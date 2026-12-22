@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emberfall: The Emberwild Saga</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Title -->
+  <section id="title" class="screen">
+    <div class="embers" aria-hidden="true"></div>
+    <h1 class="game-title">Emberfall</h1>
+    <div class="game-sub">The Emberwild Saga</div>
+    <div class="title-menu">
+      <button id="btn-new" class="btn big">New Game</button>
+      <button id="btn-continue" class="btn big">Continue</button>
+      <button id="btn-load" class="btn big">Load Game</button>
+      <button id="btn-help-title" class="btn big">How to Play</button>
+    </div>
+    <div class="title-foot">An unofficial, non-commercial fan project. Not affiliated with or endorsed by any original game or publisher.</div>
+  </section>
+
+  <!-- Adventure chooser -->
+  <section id="campaign" class="screen hidden">
+    <h2>Choose an Adventure</h2>
+    <div id="campaign-tabs" class="tabs"></div>
+    <div id="campaign-card" class="card wide"></div>
+    <div class="row">
+      <button id="btn-camp-back" class="btn">Back</button>
+      <span class="spacer"></span>
+      <button id="btn-assemble" class="btn primary">Assemble the Company</button>
+    </div>
+  </section>
+
+  <!-- Party assembly -->
+  <section id="assembly" class="screen hidden">
+    <h2>Assemble Your Company — <span id="asm-mod"></span></h2>
+    <div class="asm-grid">
+      <div class="panel"><h3>Waiting Roster</h3><div id="roster-wait" class="roster"></div></div>
+      <div class="panel"><h3>Active Party <span id="asm-gold" class="gold"></span></h3>
+        <ol id="party-order" class="party-order"></ol>
+        <div class="row">
+          <button id="btn-create" class="btn">Create Hero</button>
+          <button id="btn-delhero" class="btn danger">Delete Selected</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button id="btn-asm-back" class="btn">Back</button>
+      <span class="spacer"></span>
+      <button id="btn-begin" class="btn primary big">Begin the Adventure</button>
+    </div>
+  </section>
+
+  <!-- Character creation modal content is built by ui.js into #modal -->
+
+  <!-- In-game screen -->
+  <section id="game" class="screen hidden">
+    <header id="hud">
+      <button id="btn-party-toggle" class="hud-btn" title="Party (P)">Party</button>
+      <div id="hud-loc" class="hud-loc">—</div>
+      <div id="hud-ahead" class="hud-ahead">—</div>
+      <div class="hud-right">
+        <span id="hud-time"></span>
+        <span id="hud-gold" class="gold"></span>
+      </div>
+    </header>
+    <div id="stage">
+      <canvas id="view3d" width="1280" height="800"></canvas>
+      <canvas id="overCanvas" class="hidden"></canvas>
+      <canvas id="combatCanvas" class="hidden"></canvas>
+    </div>
+    <div id="below">
+      <div id="leftcol">
+        <nav id="cmdbar"></nav>
+        <div id="cmdhint"></div>
+        <div id="log"></div>
+      </div>
+      <canvas id="minimap" width="500" height="420"></canvas>
+    </div>
+  </section>
+
+  <!-- Party drawer -->
+  <aside id="party" class="hidden">
+    <div class="party-head">
+      <h3>Company</h3>
+      <button id="btn-party-close" class="btn small">✕</button>
+    </div>
+    <div id="party-list"></div>
+  </aside>
+
+  <!-- Full map overlay -->
+  <div id="mapOverlay" class="overlay hidden">
+    <div class="mapbox">
+      <canvas id="fullmap" width="1840" height="1100"></canvas>
+      <div class="row center"><button id="btn-map-close" class="btn">Close</button></div>
+    </div>
+  </div>
+
+  <!-- Generic modal stack container -->
+  <div id="modal-root"></div>
+
+  <!-- Touch nav pad (positioned by navpad.js) -->
+  <div id="navpad" class="hidden"></div>
+
+</div>
+
+<script src="js/rules.js?v=3"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/modules.js?v=3"></script>
+<script src="js/monsters.js?v=3"></script>
+<script src="js/wilds.js?v=3"></script>
+<script src="js/treasure.js?v=3"></script>
+<script src="js/adventures.js?v=3"></script>
+<script src="js/figures.js?v=3"></script>
+<script src="js/view3d.js?v=3"></script>
+<script src="js/ui.js?v=3"></script>
+<script src="js/combat.js?v=10"></script>
+<script src="js/overland.js?v=3"></script>
+<script src="js/campaign.js?v=3"></script>
+<script src="js/journal.js?v=3"></script>
+<script src="js/map.js?v=3"></script>
+<script src="js/bestiary.js?v=3"></script>
+<script src="js/navpad.js?v=4"></script>
+<script src="js/watch.js?v=4"></script>
+<script src="js/game.js?v=5"></script>
+</body>
+</html>
